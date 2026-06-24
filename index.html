@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MR FruitO – Fresh Fruit Box Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1a1c1b",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#ffb68b",
+                        "secondary-fixed": "#ffdbc8",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#fb7800",
+                        "inverse-on-surface": "#f1f1ef",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#994700",
+                        "primary": "#005129",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#0b6b3a",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#eeeeec",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#424645",
+                        "on-surface-variant": "#3f4940",
+                        "tertiary-fixed": "#e0e3e1",
+                        "surface-container-highest": "#e2e3e0",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#5a5e5d",
+                        "surface-variant": "#e2e3e0",
+                        "surface-dim": "#dadad8",
+                        "on-secondary-fixed-variant": "#753400",
+                        "on-primary-fixed-variant": "#00522a",
+                        "surface-container-high": "#e8e8e6",
+                        "on-secondary-fixed": "#321200",
+                        "outline": "#6f7a70",
+                        "tertiary-fixed-dim": "#c4c7c5",
+                        "primary-fixed": "#9ff5b7",
+                        "on-primary-fixed": "#00210d",
+                        "on-background": "#1a1c1b",
+                        "surface-tint": "#0e6d3b",
+                        "inverse-surface": "#2f3130",
+                        "on-tertiary-container": "#d4d7d5",
+                        "outline-variant": "#bfc9be",
+                        "on-tertiary-fixed": "#181c1b",
+                        "on-secondary-container": "#592600",
+                        "on-tertiary-fixed-variant": "#434846",
+                        "inverse-primary": "#84d99c",
+                        "on-primary-container": "#93e9ab",
+                        "surface-container-low": "#f4f4f1",
+                        "surface": "#f9f9f7",
+                        "background": "#f9f9f7",
+                        "surface-bright": "#f9f9f7",
+                        "primary-fixed-dim": "#84d99c",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "section-gap": "80px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Montserrat"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .haptic-feedback-bounce:active {
+            transform: scale(0.95);
+        }
+        .apple-gradient {
+            background: linear-gradient(135deg, #0B6B3A 0%, #005129 100%);
+        }
+        .scroll-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: floating 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface">
+<!-- Header / TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-sm">
+<nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<a class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-extrabold text-primary" href="#">MR FruitO</a>
+<!-- Desktop Links -->
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#home">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#plans">Plans</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#gallery">Gallery</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact</a>
+</div>
+<div class="hidden md:flex gap-4">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-full hover:scale-105 transition-transform" onclick="document.getElementById('subscribe-form').scrollIntoView()">Subscribe</button>
+<a class="flex items-center gap-2 bg-secondary text-on-secondary font-label-md text-label-md px-6 py-2.5 rounded-full hover:scale-105 transition-transform" href="https://wa.me/918318403993">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                    WhatsApp
+                </a>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary" id="mobile-menu-btn">
+<span class="material-symbols-outlined text-[32px]">menu</span>
+</button>
+</nav>
+</header>
+<!-- Mobile Navigation Overlay -->
+<div class="fixed inset-0 z-[60] bg-surface translate-x-full transition-transform duration-300 md:hidden" id="mobile-menu">
+<div class="flex flex-col h-full p-8">
+<div class="flex justify-between items-center mb-12">
+<span class="font-headline-lg text-primary">MR FruitO</span>
+<button id="close-menu"><span class="material-symbols-outlined text-[32px]">close</span></button>
+</div>
+<div class="flex flex-col gap-6 text-center">
+<a class="font-headline-md text-headline-md text-on-surface" href="#home" onclick="closeMobileMenu()">Home</a>
+<a class="font-headline-md text-headline-md text-on-surface" href="#about" onclick="closeMobileMenu()">About</a>
+<a class="font-headline-md text-headline-md text-on-surface" href="#plans" onclick="closeMobileMenu()">Plans</a>
+<a class="font-headline-md text-headline-md text-on-surface" href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+<a class="font-headline-md text-headline-md text-on-surface" href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+<div class="mt-auto flex flex-col gap-4">
+<button class="bg-primary text-on-primary py-4 rounded-xl font-bold" onclick="closeMobileMenu(); document.getElementById('subscribe-form').scrollIntoView()">Subscribe Now</button>
+<a class="bg-secondary text-on-secondary py-4 rounded-xl font-bold text-center" href="https://wa.me/918318403993">WhatsApp Us</a>
+</div>
+</div>
+</div>
+<main>
+<!-- Hero Section -->
+<section class="pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden" id="home">
+<div class="grid md:grid-cols-2 items-center gap-12">
+<div class="space-y-8">
+<div class="flex flex-wrap gap-2">
+<span class="bg-primary/10 text-primary-container px-4 py-1 rounded-full text-label-sm font-label-md">100% Fresh</span>
+<span class="bg-secondary/10 text-secondary-container px-4 py-1 rounded-full text-label-sm font-label-md">Home Delivery</span>
+<span class="bg-tertiary/10 text-tertiary px-4 py-1 rounded-full text-label-sm font-label-md">Daily Subscription</span>
+</div>
+<h1 class="font-headline-xl text-[40px] md:text-headline-xl text-primary leading-tight">Fresh Fruits <br/><span class="text-secondary">Delivered Daily</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg italic">Healthy Life Ki Shuruaat Fresh Fruits Ke Saath</p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="bg-primary text-on-primary font-headline-md text-headline-md px-10 py-4 rounded-full shadow-lg shadow-primary/20 hover:scale-105 transition-all" onclick="document.getElementById('subscribe-form').scrollIntoView()">Subscribe Now</button>
+<a class="flex items-center justify-center gap-2 border-2 border-secondary text-secondary font-headline-md text-headline-md px-10 py-4 rounded-full hover:bg-secondary/5 transition-all" href="https://wa.me/918318403993">
+                            Order On WhatsApp
+                        </a>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
+<div class="absolute -bottom-10 -left-10 w-64 h-64 bg-secondary/5 rounded-full blur-3xl -z-10"></div>
+<div class="rounded-3xl overflow-hidden shadow-2xl shadow-black/5 animate-float">
+<img class="w-full h-auto object-cover" data-alt="A premium close-up of a large rustic wooden box filled with vibrant fresh fruits like mangoes, apples, and grapes. The fruits are glistening under soft morning sunlight in a bright minimalist modern kitchen setting. The image exudes high-end freshness and luxury health standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6fMPsCTjrx4wXhkAOi8vpah9VUetXccOPxpIqNzNFl-VYZCKcfsfBsTuj2KWjHTjaT8LfE6TX1n3vJw0rbWVrvWQwK7qSY9AelhgoDbAoZk7W2lFXX_Czgi0JA0WMkhQev_gzWoHKcnCi5wBmmamcBNiGJMXS3mAj97F1bB23eUBtKH-u54SKYSkpoKh6Vm0MhCNN09JVzaL2_Lz5LcRN8C5QRxDpgDL_RdJD951Rhg10G9b6801AcUfwyIL0VHoiRIwIcK36WIbp"/>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section: Features -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low" id="about">
+<div class="max-w-container-max mx-auto text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Why Choose MR FruitO?</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">We bridge the gap between farms and your doorstep with premium quality selections.</p>
+</div>
+<div class="max-w-container-max mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="glass p-8 rounded-3xl hover:translate-y-[-8px] transition-all duration-300 group">
+<div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-[32px] text-primary group-hover:text-on-primary">temp_preferences_custom</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Daily Fresh</h3>
+<p class="text-on-surface-variant font-body-md">Hand-picked fruits from the best orchards delivered to you within 24 hours of sourcing.</p>
+</div>
+<!-- Card 2 -->
+<div class="glass p-8 rounded-3xl hover:translate-y-[-8px] transition-all duration-300 group">
+<div class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-[32px] text-secondary group-hover:text-on-primary">health_metrics</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Immunity Boost</h3>
+<p class="text-on-surface-variant font-body-md">Natural vitamins and nutrients to keep your body strong and resilient throughout the year.</p>
+</div>
+<!-- Card 3 -->
+<div class="glass p-8 rounded-3xl hover:translate-y-[-8px] transition-all duration-300 group">
+<div class="w-16 h-16 bg-tertiary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-tertiary transition-colors">
+<span class="material-symbols-outlined text-[32px] text-tertiary group-hover:text-on-primary">family_restroom</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Kids &amp; Elders</h3>
+<p class="text-on-surface-variant font-body-md">Special selections that are soft, nutrient-dense, and perfect for every family member.</p>
+</div>
+<!-- Card 4 -->
+<div class="glass p-8 rounded-3xl hover:translate-y-[-8px] transition-all duration-300 group">
+<div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-[32px] text-primary group-hover:text-on-primary">home_work</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Home &amp; Office</h3>
+<p class="text-on-surface-variant font-body-md">Tailored delivery solutions for your living room or your office pantry, fresh every day.</p>
+</div>
+<!-- Card 5 -->
+<div class="glass p-8 rounded-3xl hover:translate-y-[-8px] transition-all duration-300 group">
+<div class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-[32px] text-secondary group-hover:text-on-primary">sanitizer</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Hygienic Packing</h3>
+<p class="text-on-surface-variant font-body-md">Contactless delivery with premium, breathable packaging that maintains fruit integrity.</p>
+</div>
+<!-- Card 6 -->
+<div class="glass p-8 rounded-3xl hover:translate-y-[-8px] transition-all duration-300 group">
+<div class="w-16 h-16 bg-tertiary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-tertiary transition-colors">
+<span class="material-symbols-outlined text-[32px] text-tertiary group-hover:text-on-primary">savings</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Affordable Tiers</h3>
+<p class="text-on-surface-variant font-body-md">Quality fruits shouldn't break the bank. Subscription plans starting from just ₹999.</p>
+</div>
+</div>
+</section>
+<!-- Subscription Plans -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop" id="plans">
+<div class="max-w-container-max mx-auto text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Choose Your Freshness Plan</h2>
+<p class="text-on-surface-variant">Cancel or pause your subscription anytime with zero hidden costs.</p>
+</div>
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Plan 1 -->
+<div class="bg-surface p-8 rounded-[2.5rem] border border-outline/10 hover:shadow-xl transition-all relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10 transition-transform group-hover:scale-150"></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Mini Box</h3>
+<div class="mb-6"><span class="text-3xl font-bold text-on-surface">₹999</span><span class="text-on-surface-variant">/month</span></div>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> 3 Types of Local Fruits</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> 2.5kg Weekly Delivery</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Eco-friendly Packaging</li>
+<li class="flex items-center gap-3 text-on-surface-variant/50"><span class="material-symbols-outlined">cancel</span> Exotic Fruits</li>
+</ul>
+<button class="w-full py-4 border-2 border-primary text-primary font-bold rounded-2xl hover:bg-primary hover:text-on-primary transition-colors">Select Mini</button>
+</div>
+<!-- Plan 2 -->
+<div class="bg-primary p-8 rounded-[2.5rem] shadow-2xl scale-105 z-10 relative overflow-hidden group">
+<div class="absolute top-4 right-4 bg-secondary text-on-secondary px-4 py-1 rounded-full text-label-sm font-bold uppercase">Popular</div>
+<h3 class="font-headline-md text-headline-md text-on-primary mb-2">Family Box</h3>
+<div class="mb-6"><span class="text-4xl font-bold text-on-primary">₹1,999</span><span class="text-on-primary/80">/month</span></div>
+<ul class="space-y-4 mb-8 text-on-primary">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined">check_circle</span> 5 Types of Mix Fruits</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined">check_circle</span> 5kg Weekly Delivery</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined">check_circle</span> Free Immunity Booster Kit</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined">check_circle</span> 1 Exotic Fruit inclusion</li>
+</ul>
+<button class="w-full py-4 bg-white text-primary font-bold rounded-2xl shadow-lg hover:shadow-white/20 transition-all">Select Family</button>
+</div>
+<!-- Plan 3 -->
+<div class="bg-surface p-8 rounded-[2.5rem] border border-outline/10 hover:shadow-xl transition-all relative overflow-hidden group">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Premium Box</h3>
+<div class="mb-6"><span class="text-3xl font-bold text-on-surface">₹3,499</span><span class="text-on-surface-variant">/month</span></div>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> 8 Types of Premium Fruits</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> 8kg Weekly Delivery</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> All Exotic Varieties Included</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Custom Choice Option</li>
+</ul>
+<button class="w-full py-4 border-2 border-primary text-primary font-bold rounded-2xl hover:bg-primary hover:text-on-primary transition-colors">Select Premium</button>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-high" id="gallery">
+<div class="max-w-container-max mx-auto text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Our Season's Best</h2>
+<p class="text-on-surface-variant">Each fruit is checked for ripeness, texture, and flavor before being packed.</p>
+</div>
+<div class="max-w-container-max mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="relative overflow-hidden rounded-[2rem] aspect-square group shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close-up studio photography of a perfectly ripe mango with golden-yellow skin and a slight blush. The mango is isolated on a bright white surface, showing professional lighting that highlights its smooth texture and organic shape in a premium fresh food aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfw5en4C2kLaN9blKpXGH7oRLlyCX7zfzAlO74f4kkTa5qzFATkyOCf060VF01R9G4ZNR4YPZKZQW8_MU0UCtksR82mKmhbr4skM2BVVANzmBk-K3ztUSMoBXqVGogJCfIGESJYIV3U8DrcjYVr2_8Po4UnBL5zVsaLf0TBtK6njdgRSBJ3YdxFTEc4zjkWGCIk63q0oyP8DYbd988I41itUJrsxunDIourpWej3tBCGrTPmtb7l7ZjST_orZzhaqSrZyopog0rCMN"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-bold text-xl">Mango</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-[2rem] aspect-square group shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="High-quality studio shot of a vibrant yellow banana on a clean white background. The lighting is crisp, highlighting the curves and texture of the fruit, making it look incredibly appetizing and fresh. Minimalist startup style photography for healthy food delivery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE5fVcVmv-GXyh4eU-fCKXrA5RtjdlULyT_6z4Ww6p7sIsrhs9Em1hxNqyglwrnvJJ5H0S1q6DmmCjN6I43g_hDwtL3AenFia9Ev127oyjzxnvk9XyL0bBh0dIgnroOQCSkjlMDujtKKRrt0Ou8bO3J1_bjeDhXRIwsjikQiu7Tv_7TnreFL3H4qe3fMCJODDH7l7fgDrO1Bl_Ba1-XiVNfBCkkoeIKEpX_H93H3FPsHDeDNw9ZQCclzpRdyT6JdPUbxzE-BqI8Jea"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-bold text-xl">Banana</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-[2rem] aspect-square group shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A lush bunch of translucent green grapes photographed against a pure white background. The grapes look juicy and fresh, with soft lighting creating gentle highlights. The overall vibe is one of high-end premium freshness suitable for an organic fruit delivery service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_6fW7Dows0jGg4e8LvIdY4MFEuLlwBPVxBz4Tofe7xGkoqeJPhvnfXR9KAYGDaL2cOrgxMNxHCFxPUfEW4TVu_lyf7Ufm7IObaAwWtD4MpAUjbARzIhtPZa7TWzbOM7fVSctLzIVeMfUFgJjmOqKjurMB2GxR5FvdcA0F9YrEo2Uf1BwkL9pEwLhRAKp2Gw6rVUETePRTFrvilVCcmb2hcD2iOdX-REIt9RhvUTAy_D4BmPYijUX4CSOf4jVcGZPiXonLSQdTpsON"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-bold text-xl">Grapes</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-[2rem] aspect-square group shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A macro studio shot of a sliced kiwi, revealing its vibrant green center and intricate black seeds. The lighting emphasizes the moisture and freshness of the fruit against a minimalist white background. Premium food photography style for a high-tech health startup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMQ88T9msTK9UTksRPYBvFZYqVr1Kma1gJBcTdVNrsAgkopP9Ko00X9oy3VCodv3zHG3Eo6wQ7P6x1-_jNdq0PlEDD-gdXqgEWx_QUOt_wUpqtt-L-KOVZmlu9iipMuyMLibIe0lWsbKmVrjAeOkw-vVWIcDr9m8Ne8jtkTJbnrIMeYBvIGb3dOhRh3quLSIYByci3qkSO9740nfZmaov20sF2A2quXgAzUHRQkSrMo5F2S1qeTUCUw9PUSIOvUyzt5noiVl-Suxut"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-bold text-xl">Kiwi</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-[2rem] aspect-square group shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A whole, fresh pineapple with sharp green leaves and golden-brown skin, isolated on a bright white background. The shot is high-resolution, showing detailed texture and natural vibrancy under professional studio lighting. Evokes a sense of exotic freshness and health." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpqIOSfL1uvW4nn6dF9Wz855hk0vEtF_jq2hKN0HjlMirnXYHiWxVvZosx7oxSCX7P-bxtpqk9_72EyYEJwNqt1JSKuH6mDANtUx05ggJzsvfG-RMl45O5YwxZhcGx70AKy0IBjtBqp0llRMceqZEUH4QvswmV2hlnIOj7CBnMF1zsFFuIHUgxtRrCmYiaMaIUbzWot8IdU1a_aeYTpKVyEtN9aExoyxcMxbZcrnQRtsJ0GMbwDUbcZU0-97o7K3p73QrYfKr4y7il"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-bold text-xl">Pineapple</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-[2rem] aspect-square group shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A perfectly round, bright orange orange with a textured skin, shown on a white background with professional lighting. The color is vivid, suggesting juicy ripeness. High-quality commercial photography style for a premium fruit subscription brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCffKYUAIYASncjmNSP4q2hT2pdiL7Rwywaj4SXPaPQJY7EoZ7H_JoVgUy5d-vU8AKKCQr9lIXycEOggCGCbmuEEcKkFqQNh1Am9M6usbiBBUqHFI5DYBl5EKMki8r-tfLq63ERmKs6w3B7Ta0WZaLdq61BmVy8e8gwbGckUaP_vsyvmeoCjW9iC1DijW6jsNIGZJLNFJ0iUi9v85fP6w-3VagLSPnT0fh2daEgTl2olv4fhiC6pHFJDCrivs6IclhSaWGvodTsyjbu"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-bold text-xl">Orange</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-[2rem] aspect-square group shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A ripe, deep red pomegranate isolated on a bright white studio background. The lighting highlights the glossy surface of the pomegranate, suggesting premium quality and nutrient richness. The aesthetic is clean and modern, focusing on the fruit's natural beauty." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3_VHOe7WY88jBGIITn5c_C2k5jtH5LqC3Q7JN5lZpAxN0LA6EHzM84K7rNPy3lKqU0yNmVGHilwwM2RaL2F8Yh2YDz4copJ0Q3xNbZvCxQ5vreTKnL4uUqFpyNk5-QmBSZq3o1i2qjaweaUXar-htD-LZvDEF60GuIzAsiDngh1YCHUKFqAsQVVFjJSbuOOA0TNrCssmmrAvVA-E8poIEr56Jpdh1hhX8dWJ9yRIHvZJMUVKjNUCpExhHYDdx-deQQCC-cveLm_SN"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-bold text-xl">Pomegranate</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-[2rem] aspect-square group shadow-md bg-white flex items-center justify-center p-8">
+<div class="text-center">
+<span class="material-symbols-outlined text-[48px] text-primary/20 mb-2">more_horiz</span>
+<p class="text-label-md text-on-surface-variant">And many more seasonal treats...</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">How It Works</h2>
+<p class="text-on-surface-variant">Getting fresh fruit is as easy as sending a message.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+<!-- Step 1 -->
+<div class="text-center p-6 bg-surface rounded-[2rem] border border-outline/5 relative">
+<div class="w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">1</div>
+<span class="material-symbols-outlined text-[32px] text-primary mb-4">person</span>
+<h4 class="font-bold mb-2">Details</h4>
+<p class="text-label-sm text-on-surface-variant">Enter your name and contact</p>
+</div>
+<!-- Step 2 -->
+<div class="text-center p-6 bg-surface rounded-[2rem] border border-outline/5 relative">
+<div class="w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">2</div>
+<span class="material-symbols-outlined text-[32px] text-primary mb-4">location_on</span>
+<h4 class="font-bold mb-2">Location</h4>
+<p class="text-label-sm text-on-surface-variant">Provide your delivery address</p>
+</div>
+<!-- Step 3 -->
+<div class="text-center p-6 bg-surface rounded-[2rem] border border-outline/5 relative">
+<div class="w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">3</div>
+<span class="material-symbols-outlined text-[32px] text-primary mb-4">inventory_2</span>
+<h4 class="font-bold mb-2">Plan</h4>
+<p class="text-label-sm text-on-surface-variant">Select your box preference</p>
+</div>
+<!-- Step 4 -->
+<div class="text-center p-6 bg-secondary text-on-secondary rounded-[2rem] shadow-lg shadow-secondary/20 relative">
+<div class="w-12 h-12 bg-white text-secondary rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">4</div>
+<span class="material-symbols-outlined text-[32px] mb-4">chat</span>
+<h4 class="font-bold mb-2 text-white">WhatsApp</h4>
+<p class="text-label-sm text-white/80">Confirm order via direct chat</p>
+</div>
+<!-- Step 5 -->
+<div class="text-center p-6 bg-surface rounded-[2rem] border border-outline/5 relative">
+<div class="w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">5</div>
+<span class="material-symbols-outlined text-[32px] text-primary mb-4">local_shipping</span>
+<h4 class="font-bold mb-2">Delivery</h4>
+<p class="text-label-sm text-on-surface-variant">Enjoy fresh fruits at your door</p>
+</div>
+</div>
+</section>
+<!-- Subscription Form -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low" id="subscribe-form">
+<div class="max-w-3xl mx-auto glass p-8 md:p-12 rounded-[3rem] shadow-2xl">
+<div class="text-center mb-10">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Start Your Subscription</h2>
+<p class="text-on-surface-variant">Simple 3-step process to health</p>
+</div>
+<!-- Progress Bar -->
+<div class="flex justify-between items-center mb-10 px-4">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold" id="step-1-indicator">1</div>
+<div class="flex-1 h-1 bg-outline-variant mx-2"></div>
+<div class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold" id="step-2-indicator">2</div>
+<div class="flex-1 h-1 bg-outline-variant mx-2"></div>
+<div class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold" id="step-3-indicator">3</div>
+</div>
+<form id="fruit-order-form">
+<!-- Step 1 -->
+<div class="space-y-6" id="step-1">
+<div class="space-y-2">
+<label class="font-label-md text-primary">Full Name</label>
+<input class="w-full bg-white border-outline/10 rounded-xl focus:border-primary focus:ring-primary p-4" id="user-name" placeholder="John Doe" required="" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-primary">Mobile Number</label>
+<input class="w-full bg-white border-outline/10 rounded-xl focus:border-primary focus:ring-primary p-4" id="user-mobile" placeholder="+91 XXXX XXX XXX" required="" type="tel"/>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold hover:scale-[1.02] transition-transform" onclick="nextStep(2)" type="button">Next Step</button>
+</div>
+<!-- Step 2 -->
+<div class="hidden space-y-6" id="step-2">
+<div class="space-y-2">
+<label class="font-label-md text-primary">Delivery Address</label>
+<textarea class="w-full bg-white border-outline/10 rounded-xl focus:border-primary focus:ring-primary p-4 min-h-[100px]" id="user-address" placeholder="Apartment, Street name..." required=""></textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-md text-primary">Area</label>
+<input class="w-full bg-white border-outline/10 rounded-xl focus:border-primary focus:ring-primary p-4" id="user-area" placeholder="Locality" required="" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-primary">City</label>
+<input class="w-full bg-white border-outline/10 rounded-xl focus:border-primary focus:ring-primary p-4" id="user-city" placeholder="City Name" required="" type="text"/>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="w-1/3 py-4 border-2 border-primary text-primary rounded-xl font-bold" onclick="nextStep(1)" type="button">Back</button>
+<button class="w-2/3 py-4 bg-primary text-on-primary rounded-xl font-bold" onclick="nextStep(3)" type="button">Continue</button>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="hidden space-y-6" id="step-3">
+<div class="space-y-4">
+<label class="font-label-md text-primary block">Select Your Plan</label>
+<div class="grid grid-cols-1 gap-4">
+<label class="flex items-center p-4 border-2 border-outline-variant rounded-2xl cursor-pointer hover:bg-primary/5 has-[:checked]:border-primary has-[:checked]:bg-primary/5 transition-all">
+<input checked="" class="hidden" name="plan" type="radio" value="Mini Box (₹999)"/>
+<span class="material-symbols-outlined text-primary mr-4">shopping_basket</span>
+<div class="flex-1">
+<div class="font-bold">Mini Box</div>
+<div class="text-sm text-on-surface-variant">₹999/month • 2.5kg Weekly</div>
+</div>
+<div class="check-circle material-symbols-outlined text-primary">check_circle</div>
+</label>
+<label class="flex items-center p-4 border-2 border-outline-variant rounded-2xl cursor-pointer hover:bg-primary/5 has-[:checked]:border-primary has-[:checked]:bg-primary/5 transition-all">
+<input class="hidden" name="plan" type="radio" value="Family Box (₹1999)"/>
+<span class="material-symbols-outlined text-primary mr-4">groups</span>
+<div class="flex-1">
+<div class="font-bold">Family Box</div>
+<div class="text-sm text-on-surface-variant">₹1,999/month • 5kg Weekly</div>
+</div>
+<div class="check-circle material-symbols-outlined text-primary hidden">check_circle</div>
+</label>
+<label class="flex items-center p-4 border-2 border-outline-variant rounded-2xl cursor-pointer hover:bg-primary/5 has-[:checked]:border-primary has-[:checked]:bg-primary/5 transition-all">
+<input class="hidden" name="plan" type="radio" value="Premium Box (₹3499)"/>
+<span class="material-symbols-outlined text-primary mr-4">diamond</span>
+<div class="flex-1">
+<div class="font-bold">Premium Box</div>
+<div class="text-sm text-on-surface-variant">₹3,499/month • 8kg Weekly</div>
+</div>
+<div class="check-circle material-symbols-outlined text-primary hidden">check_circle</div>
+</label>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="w-1/3 py-4 border-2 border-primary text-primary rounded-xl font-bold" onclick="nextStep(2)" type="button">Back</button>
+<button class="w-2/3 py-4 bg-secondary text-on-secondary rounded-xl font-bold flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined">chat</span> Finish on WhatsApp
+                            </button>
+</div>
+</div>
+</form>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop overflow-hidden">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Happy FruitO Members</h2>
+</div>
+<div class="flex overflow-x-auto pb-8 gap-8 snap-x no-scrollbar">
+<div class="min-w-[300px] md:min-w-[400px] snap-center bg-white p-8 rounded-3xl border border-outline/5 shadow-md">
+<div class="flex text-secondary mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="italic text-on-surface-variant mb-6 text-body-lg">"The fruits are always exceptionally fresh. My kids now love eating fruits because they look so vibrant!"</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">P</div>
+<div>
+<h5 class="font-bold">Priyanka Sharma</h5>
+<p class="text-label-sm text-on-surface-variant">Family Box Subscriber</p>
+</div>
+</div>
+</div>
+<div class="min-w-[300px] md:min-w-[400px] snap-center bg-white p-8 rounded-3xl border border-outline/5 shadow-md">
+<div class="flex text-secondary mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="italic text-on-surface-variant mb-6 text-body-lg">"Best decision for my office. The team is more energetic and the delivery is always on time."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">A</div>
+<div>
+<h5 class="font-bold">Amit Verma</h5>
+<p class="text-label-sm text-on-surface-variant">Premium Subscriber</p>
+</div>
+</div>
+</div>
+<div class="min-w-[300px] md:min-w-[400px] snap-center bg-white p-8 rounded-3xl border border-outline/5 shadow-md">
+<div class="flex text-secondary mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined text-outline/30">star</span>
+</div>
+<p class="italic text-on-surface-variant mb-6 text-body-lg">"Quality of the exotic fruits in the Premium box is unmatched. Truly a five-star experience every week."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">R</div>
+<div>
+<h5 class="font-bold">Rahul Mehra</h5>
+<p class="text-label-sm text-on-surface-variant">Premium Subscriber</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container">
+<div class="max-w-3xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-primary text-center mb-12">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<details class="group bg-surface rounded-2xl p-6 border border-outline/10 cursor-pointer">
+<summary class="flex justify-between items-center font-bold text-headline-md list-none">
+<span>How often is the delivery?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">We deliver once a week at your preferred time slot. You can also request specific days for office deliveries.</p>
+</details>
+<details class="group bg-surface rounded-2xl p-6 border border-outline/10 cursor-pointer">
+<summary class="flex justify-between items-center font-bold text-headline-md list-none">
+<span>Can I choose which fruits I get?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">The Mini and Family boxes are curated based on seasonal best. Premium box subscribers can customize up to 40% of their selection via our WhatsApp chat.</p>
+</details>
+<details class="group bg-surface rounded-2xl p-6 border border-outline/10 cursor-pointer">
+<summary class="flex justify-between items-center font-bold text-headline-md list-none">
+<span>Is there a cancellation fee?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">No, you can pause or cancel your subscription anytime before your next billing cycle begins.</p>
+</details>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-gradient-to-br from-primary to-primary-container text-on-primary mt-section-gap" id="contact">
+<div class="max-w-container-max mx-auto px-margin-desktop py-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div>
+<h2 class="font-headline-lg text-headline-lg font-black text-on-primary mb-6">MR FruitO</h2>
+<p class="text-on-primary/80 font-body-md mb-6 leading-relaxed">Bringing the freshest local and exotic fruits directly from nature to your table. Committed to health and quality since 2024.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">public</span></a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">alternate_email</span></a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">share</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-xl mb-6">Quick Links</h4>
+<ul class="space-y-4">
+<li><a class="text-on-primary/70 hover:text-white transition-colors" href="#home">Home</a></li>
+<li><a class="text-on-primary/70 hover:text-white transition-colors" href="#about">About Us</a></li>
+<li><a class="text-on-primary/70 hover:text-white transition-colors" href="#plans">Our Plans</a></li>
+<li><a class="text-on-primary/70 hover:text-white transition-colors" href="#gallery">Gallery</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-xl mb-6">Support</h4>
+<ul class="space-y-4">
+<li><a class="text-on-primary/70 hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-primary/70 hover:text-white transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-primary/70 hover:text-white transition-colors" href="#">FAQ</a></li>
+<li><a class="text-on-primary/70 hover:text-white transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-xl mb-6">Contact Us</h4>
+<div class="space-y-4 text-on-primary/70">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined">location_on</span>
+<p>123 Fresh Lane, Orchard Hub, City - 400001</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">call</span>
+<p>+91 83184 03993</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">mail</span>
+<p>hello@mrfruito.com</p>
+</div>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-white/10 text-center text-on-primary/50 text-label-sm">
+            © 2024 MR FruitO. Freshness delivered.
+        </div>
+</footer>
+<!-- Floating UI -->
+<a class="fixed bottom-24 md:bottom-8 right-6 z-[100] w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl animate-bounce" href="https://wa.me/918318403993">
+<svg class="w-8 h-8 fill-current" viewbox="0 0 24 24">
+<path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.893-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.417 0 6.556-5.333 11.891-11.893 11.891-2.01 0-3.991-.51-5.747-1.474l-6.246 1.679zm6.312-3.722c1.558.925 3.51 1.414 5.511 1.414 5.675 0 10.293-4.617 10.293-10.293 0-2.756-1.073-5.347-3.023-7.298-1.951-1.95-4.542-3.023-7.298-3.023-5.676 0-10.293 4.617-10.293 10.293 0 1.95.541 3.847 1.56 5.508l-.999 3.647 3.75-.948zm10.366-6.195c-.272-.136-1.611-.795-1.861-.886-.25-.091-.432-.136-.613.136-.182.273-.705.886-.864 1.068-.159.182-.318.204-.591.068-.272-.136-1.15-.424-2.19-1.353-.809-.721-1.355-1.613-1.514-1.886-.159-.272-.017-.42.119-.555.123-.122.272-.318.409-.477.136-.159.182-.272.272-.454.091-.182.045-.341-.023-.477-.068-.136-.613-1.477-.841-2.022-.222-.534-.445-.46-.613-.469l-.523-.01c-.182 0-.477.068-.727.341-.25.273-.954.932-.954 2.273 0 1.341.977 2.636 1.114 2.818.136.182 1.921 2.934 4.653 4.113.65.28 1.157.447 1.553.573.653.208 1.248.179 1.718.109.525-.078 1.611-.659 1.839-1.295.228-.636.228-1.182.159-1.295-.069-.114-.25-.182-.523-.318z"></path>
+</svg>
+</a>
+<button class="scroll-to-top fixed bottom-8 left-6 z-[100] w-14 h-14 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-2xl" id="back-to-top">
+<span class="material-symbols-outlined">keyboard_arrow_up</span>
+</button>
+<!-- Mobile Bottom CTA -->
+<div class="fixed bottom-0 w-full z-50 md:hidden bg-surface/90 backdrop-blur-lg flex justify-around items-center p-2 gap-2 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] rounded-t-xl border-t border-outline/5">
+<button class="flex flex-col items-center justify-center text-on-surface-variant flex-1 py-1" onclick="document.getElementById('subscribe-form').scrollIntoView()">
+<span class="material-symbols-outlined">card_membership</span>
+<span class="text-label-sm">Subscribe</span>
+</button>
+<div class="w-px h-8 bg-outline/10"></div>
+<a class="flex flex-col items-center justify-center text-on-surface-variant flex-1 py-1" href="https://wa.me/918318403993">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-label-sm">WhatsApp</span>
+</a>
+</div>
+<script>
+        // Navigation Scripts
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        const closeMobileMenu = () => {
+            mobileMenu.classList.add('translate-x-full');
+        };
+
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+
+        // Scroll to Top logic
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Form Multi-step Logic
+        let currentStep = 1;
+        function nextStep(step) {
+            document.getElementById(`step-${currentStep}`).classList.add('hidden');
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            // Update indicators
+            for(let i=1; i<=3; i++) {
+                const indicator = document.getElementById(`step-${i}-indicator`);
+                if (i === step) {
+                    indicator.classList.remove('bg-surface-variant', 'text-on-surface-variant');
+                    indicator.classList.add('bg-primary', 'text-on-primary');
+                } else if (i < step) {
+                    indicator.classList.add('bg-primary-fixed', 'text-on-primary-fixed');
+                } else {
+                    indicator.classList.remove('bg-primary', 'text-on-primary');
+                    indicator.classList.add('bg-surface-variant', 'text-on-surface-variant');
+                }
+            }
+            currentStep = step;
+        }
+
+        // WhatsApp Integration
+        const form = document.getElementById('fruit-order-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('user-name').value;
+            const mobile = document.getElementById('user-mobile').value;
+            const address = document.getElementById('user-address').value;
+            const area = document.getElementById('user-area').value;
+            const city = document.getElementById('user-city').value;
+            const plan = document.querySelector('input[name="plan"]:checked').value;
+
+            const message = `*Fresh Fruit Box Subscription*%0A%0A` +
+                            `*Name:* ${name}%0A` +
+                            `*Mobile:* ${mobile}%0A` +
+                            `*Address:* ${address}, ${area}, ${city}%0A` +
+                            `*Selected Plan:* ${plan}%0A%0A` +
+                            `Please confirm my subscription and share payment details.`;
+
+            const whatsappUrl = `https://wa.me/918318403993?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body></html>
